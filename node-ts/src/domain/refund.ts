@@ -30,10 +30,6 @@ export function proRataRefundMinor(
   cancelDate: string,
   mode: RoundingMode = 'HALF_EVEN',
 ): RefundCalc {
-  const totalDays = daysBetween(coverageFrom, coverageTo) + 1;
-  if (paidMinor <= 0n) return { refundMinor: 0n, unusedDays: 0, totalDays };
-  if (cancelDate >= coverageTo) return { refundMinor: 0n, unusedDays: 0, totalDays };
-  if (cancelDate < coverageFrom) return { refundMinor: paidMinor, unusedDays: totalDays, totalDays };
-  const unusedDays = daysBetween(cancelDate, coverageTo);
-  return { refundMinor: roundDiv(paidMinor * BigInt(unusedDays), BigInt(totalDays), mode), unusedDays, totalDays };
+  throw new Error('lab 5: port the proRataRefund UDF (couchbase-assets/udf/functions.sql; answer key: lab-5-solution)');
+
 }

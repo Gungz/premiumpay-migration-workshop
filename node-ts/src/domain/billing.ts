@@ -87,17 +87,8 @@ export function calcInstallments(
   existingPeriods: Iterable<string> = [],
   maxCount = 36,
 ): InstallmentDraft[] {
-  const through = periodIndex(throughPeriod);
-  const existing = new Set(existingPeriods);
-  const out: InstallmentDraft[] = [];
-  for (let k = 0; k < 1200; k++) {
-    const inst = installmentAt(input, k);
-    if (periodIndex(inst.period) > through) break;
-    if (existing.has(inst.period)) continue;
-    out.push(inst);
-    if (out.length >= maxCount) break;
-  }
-  return out;
+  throw new Error('lab 5: port the calcInstallments UDF (couchbase-assets/udf/premiumpay_lib.js; answer key: lab-5-solution)');
+
 }
 
 export function validateBilling(b: Billing): void {

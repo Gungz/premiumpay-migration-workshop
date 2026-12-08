@@ -106,11 +106,9 @@ export function reconCandidatesPipeline(fromDate: string, toDate: string): Stage
  * one `text` clause per term. Terms shorter than 4 characters are exact, like the reference model.
  */
 export function searchStage(index: string, q: string, path: string[], highlightPath?: string): Stage {
-  const must = tokenize(q).map((t) => ({
-    text: { query: t, path, ...(fuzzinessFor(t) > 0 ? { fuzzy: { maxEdits: fuzzinessFor(t), prefixLength: 1 } } : {}) },
-  }));
-  return { $search: { index, compound: { must }, ...(highlightPath ? { highlight: { path: highlightPath } } : {}) } };
+  throw new Error('lab 5: rewrite the search endpoints with $search (module 4 slides; answer key: lab-5-solution)');
 }
+
 
 /** Atlas Search highlights ({ texts: [{ value, type: 'hit' | 'text' }] }) -> "…text <mark>hit</mark> text…" like FTS fragments. */
 export function highlightsToFragments(h: unknown, maxFragments = 2): string[] {

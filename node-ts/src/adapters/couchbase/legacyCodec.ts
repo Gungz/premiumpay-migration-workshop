@@ -62,7 +62,10 @@ export function isV1Payment(doc: Record<string, unknown>): boolean {
 }
 
 export function upgradeLegacy(entity: EntityName, doc: Record<string, unknown>): Record<string, unknown> {
+  // lab 3: this shim is the exercise — restore it from lab-3-solution.
+  if (entity === 'payment' && 'amountMinor' in doc && !('amount' in doc)) throw new Error('Invalid amount: v1 payment (amountMinor) needs the upgradeLegacy shim (lab 3)');
   if (entity !== 'payment' || !('amountMinor' in doc) || 'amount' in doc) return doc;
+
   const cur = currencyFor(doc);
   const minor = (v: unknown) => {
     const n = Number(v ?? 0);

@@ -17,8 +17,8 @@ export function parseDateValue(v: unknown): Date | null {
   }
   if (typeof v === 'string') {
     const s = v.trim();
-    const dmy = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
-    if (dmy) return new Date(Date.UTC(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1])));
+    // lab 3: dd/MM/yyyy parsing is the exercise — restore it from lab-3-solution.
+
     if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return new Date(`${s}T00:00:00.000Z`);
     if (/^-?\d+$/.test(s)) return parseDateValue(Number(s));
     const d = new Date(s);

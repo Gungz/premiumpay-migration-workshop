@@ -1,0 +1,31 @@
+{
+  "name": "premiumpay-node-ts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PremiumPay workshop app: one API, three backends (memory reference, Couchbase 8.0 legacy, MongoDB Atlas target)",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/main.ts",
+    "start:memory": "DATA_BACKEND=memory node --experimental-strip-types src/main.ts",
+    "start:couchbase": "DATA_BACKEND=couchbase node --experimental-strip-types src/main.ts",
+    "start:mongodb": "DATA_BACKEND=mongodb node --experimental-strip-types src/main.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "test:contract": "node --experimental-strip-types --test --test-concurrency=1 ../contract-tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "setup": "node --experimental-strip-types tools/setup.ts",
+    "setup:atlas": "node --experimental-strip-types tools/setup-atlas.ts",
+    "deploy:eventing": "node --experimental-strip-types tools/deploy-eventing.ts",
+    "golden:capture": "node --experimental-strip-types tools/golden/capture-golden.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "typescript": "^5.6.0"
+  },
+  "optionalDependencies": {
+    "couchbase": "^4.4.0",
+    "mongodb": "^6.10.0"
+  }
+}

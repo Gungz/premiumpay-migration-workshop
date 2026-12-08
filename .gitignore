@@ -1,0 +1,49 @@
+# --- secrets and environment profiles (the .example templates ARE committed) ---
+infra/env/*.env
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# generated per-seat credentials (Option B provisioning)
+roster.csv
+seat-*.yaml
+cloud-init-out/
+
+# --- dependencies ---
+node_modules/
+
+# --- build and lab outputs (exports hold customer PII) ---
+out/
+build/
+*.log
+tmp/
+
+# --- data-generator / workshop-ui local state ---
+data-generator/out/
+workshop-ui/.data/
+
+# --- AI assistant context files (never distribute) ---
+*PROJECT_CONTEXT*
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+llms.txt
+*.aictx
+.claude/
+.cursor/
+.cursorrules
+.windsurf/
+.aider*
+.opencode/
+.github/copilot-instructions.md
+
+# --- OS and editor junk ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+docs/*

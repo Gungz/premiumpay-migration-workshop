@@ -1,0 +1,16 @@
+{
+  "_comment": "Atlas Search index 'pp_claims' on <db>.claims. Replaces Couchbase FTS pp_claims_<scope>: notes (en analyzer, stored for highlighting) -> lucene.english (Atlas highlights any indexed string field; no 'store' flag needed). Legacy claimType -> type: the migration renames it back because MongoDB has no document-type discriminator to collide with.",
+  "name": "pp_claims",
+  "collection": "claims",
+  "definition": {
+    "mappings": {
+      "dynamic": false,
+      "fields": {
+        "notes": { "type": "string", "analyzer": "lucene.english" },
+        "type": { "type": "string", "analyzer": "lucene.keyword" },
+        "status": { "type": "token" },
+        "market": { "type": "token" }
+      }
+    }
+  }
+}

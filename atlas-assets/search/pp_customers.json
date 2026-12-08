@@ -1,0 +1,16 @@
+{
+  "_comment": "Atlas Search index 'pp_customers' on <db>.customers. Replaces Couchbase FTS pp_customers_<scope> (couchbase-assets/fts/README.md): fullName (standard), email (keyword), city. Query: compound.must of fuzzy text clauses (maxEdits 1), see node-ts/src/adapters/mongodb/pipelines.ts.",
+  "name": "pp_customers",
+  "collection": "customers",
+  "definition": {
+    "mappings": {
+      "dynamic": false,
+      "fields": {
+        "fullName": { "type": "string", "analyzer": "lucene.standard" },
+        "email": { "type": "string", "analyzer": "lucene.keyword" },
+        "city": { "type": "string", "analyzer": "lucene.standard" },
+        "market": { "type": "token" }
+      }
+    }
+  }
+}

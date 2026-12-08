@@ -1,0 +1,17 @@
+{
+  "name": "premiumpay-data-generator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Seeded PremiumPay legacy dataset: replays 3-4 years of business through the app services and writes a cbexport-format Couchbase dataset with planted Lab 3 traps",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "generate": "node --experimental-strip-types src/generate.ts",
+    "generate:tiny": "node --experimental-strip-types src/generate.ts --profile tiny",
+    "generate:small": "node --experimental-strip-types src/generate.ts --profile small",
+    "generate:large": "node --max-old-space-size=8192 --experimental-strip-types src/generate.ts --profile large",
+    "load:couchbase": "node --experimental-strip-types src/load-couchbase.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "optionalDependencies": { "couchbase": "^4.4.0" }
+}

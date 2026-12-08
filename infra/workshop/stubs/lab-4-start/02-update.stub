@@ -1,0 +1,20 @@
+=== FILE: node-ts/src/adapters/mongodb/mongoStore.ts
+=== FROM
+    const update = async <T>(e: EntityName, id: string, v: Doc): Promise<T> => {
+      if (v._rev === undefined) throw new Error(`${e} ${id}: update() needs an entity loaded from this store (missing _rev)`);
+      const ver = versionOf(v._rev);
+      const filter: Doc = { _id: id, version: ver };
+      if (e === 'claim') {
+        // Respect another worker's lease (the getAndLock equivalent); the holder's update clears it.
+        const token = leaseOf(v._rev);
+        filter.$or = [{ lease: null }, { 'lease.until': { $lte: nowDate() } }, ...(token ? [{ 'lease.token': token }] : [])];
+      }
+      const r = await this.coll(e, marketOf(id)).replaceOne(filter, this.enc(e, v, ver + 1), so);
+      if (r.matchedCount === 1) return { ...v, _rev: ver + 1 } as T;
+      const cur = await this.coll(e, marketOf(id)).findOne({ _id: id }, so);
+      if (!cur) throw new NotFoundError(e, id);
+      if (cur.version === ver && e === 'claim') throw new LockedError('claim', id);
+      throw new ConcurrencyError(`${e} ${id} was modified concurrently (version ${ver} is stale)`);
+    };
+=== TO
+    const update = async <T>(e: EntityName, id: string, v: Doc): Promise<T> => todo(`update(${e}, ${id})`);

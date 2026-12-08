@@ -1,0 +1,10 @@
+=== FILE: node-ts/src/adapters/mongodb/mongoStore.ts
+=== FROM
+        next: async (name, n = 1) => {
+          const m = (/::(SG|ID)$/.exec(name)?.[1] ?? 'SG') as Market;
+          const r = await this.coll('counters', m).findOneAndUpdate({ _id: name }, { $inc: { seq: n } }, { upsert: true, returnDocument: 'after' });
+          const doc = r && 'value' in r && !('_id' in r) ? r.value : r;
+          return Number(doc.seq);
+        },
+=== TO
+        next: async (name, n = 1) => todo(`counters.next(${name})`),

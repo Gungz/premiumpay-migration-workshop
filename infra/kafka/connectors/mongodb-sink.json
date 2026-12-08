@@ -1,0 +1,22 @@
+{
+  "connector.class": "com.mongodb.kafka.connect.MongoSinkConnector",
+  "tasks.max": "3",
+  "topics": "premiumpay-atlas-changes",
+  "connection.uri": "${MONGODB_URI}",
+  "database": "${MONGODB_DB_PREFIX}migration",
+  "collection": "unrouted",
+  "namespace.mapper": "com.mongodb.kafka.connect.sink.namespace.mapping.FieldPathNamespaceMapper",
+  "namespace.mapper.value.database.field": "ns.db",
+  "namespace.mapper.value.collection.field": "ns.coll",
+  "namespace.mapper.error.if.invalid": "true",
+  "change.data.capture.handler": "com.mongodb.kafka.connect.sink.cdc.mongodb.ChangeStreamHandler",
+  "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+  "value.converter": "org.apache.kafka.connect.storage.StringConverter",
+  "bulk.write.ordered": "true",
+  "max.batch.size": "500",
+  "errors.tolerance": "all",
+  "errors.log.enable": "true",
+  "errors.deadletterqueue.topic.name": "premiumpay-atlas-dlq",
+  "errors.deadletterqueue.topic.replication.factor": "1",
+  "errors.deadletterqueue.context.headers.enable": "true"
+}

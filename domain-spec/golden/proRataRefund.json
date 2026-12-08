@@ -1,0 +1,2247 @@
+{
+  "source": "couchbase-8.0.4-6414-enterprise",
+  "capturedAt": "2026-12-04T07:20:04.455Z",
+  "function": "proRataRefund (couchbase-assets/udf/functions.sql)",
+  "rows": [
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-04",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-05",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-06",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-12",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-19",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-04",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-05-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-12-10",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-04",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-05",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-06",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-12",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-19",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-04",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-05-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-12-10",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-04",
+      "refundMinor": 15337
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-05",
+      "refundMinor": 14826
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-06",
+      "refundMinor": 14315
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-12",
+      "refundMinor": 11247
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-19",
+      "refundMinor": 7668
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-20",
+      "refundMinor": 7157
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-04",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-05-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-12-10",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-04",
+      "refundMinor": 15338
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-05",
+      "refundMinor": 14827
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-06",
+      "refundMinor": 14315
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-12",
+      "refundMinor": 11248
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-19",
+      "refundMinor": 7669
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-20",
+      "refundMinor": 7158
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-04",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-05-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-12-10",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-04",
+      "refundMinor": 30000
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-05",
+      "refundMinor": 29000
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-06",
+      "refundMinor": 28000
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-12",
+      "refundMinor": 22000
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-19",
+      "refundMinor": 15000
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-20",
+      "refundMinor": 14000
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-04",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-05-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-12-10",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-04",
+      "refundMinor": 300000
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-05",
+      "refundMinor": 290000
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-06",
+      "refundMinor": 280000
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-12",
+      "refundMinor": 220000
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-19",
+      "refundMinor": 150000
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-20",
+      "refundMinor": 140000
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-04",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-05-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-12-10",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-04",
+      "refundMinor": 184050
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-05",
+      "refundMinor": 177915
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-06",
+      "refundMinor": 171780
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-12",
+      "refundMinor": 134970
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-19",
+      "refundMinor": 92025
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-20",
+      "refundMinor": 85890
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-04",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-05-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-12-10",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-04",
+      "refundMinor": 999
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-05",
+      "refundMinor": 966
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-06",
+      "refundMinor": 932
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-12",
+      "refundMinor": 733
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-19",
+      "refundMinor": 500
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-11-20",
+      "refundMinor": 466
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-04",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2026-12-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-05-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-11-05",
+      "coverageTo": "2026-12-04",
+      "cancelDate": "2027-12-10",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-01-31",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-01",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-02",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-15",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-16",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-02",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-18",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-08-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2027-03-08",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-01-31",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-01",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-02",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-15",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-16",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-02",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-18",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-08-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2027-03-08",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-01-31",
+      "refundMinor": 15337
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-01",
+      "refundMinor": 14789
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-02",
+      "refundMinor": 14242
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 10955
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-15",
+      "refundMinor": 7121
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-16",
+      "refundMinor": 6573
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-02",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-18",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-08-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2027-03-08",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-01-31",
+      "refundMinor": 15338
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-01",
+      "refundMinor": 14790
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-02",
+      "refundMinor": 14242
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 10956
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-15",
+      "refundMinor": 7121
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-16",
+      "refundMinor": 6573
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-02",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-18",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-08-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2027-03-08",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-01-31",
+      "refundMinor": 30000
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-01",
+      "refundMinor": 28929
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-02",
+      "refundMinor": 27857
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 21429
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-15",
+      "refundMinor": 13929
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-16",
+      "refundMinor": 12857
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-02",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-18",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-08-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2027-03-08",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-01-31",
+      "refundMinor": 300000
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-01",
+      "refundMinor": 289286
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-02",
+      "refundMinor": 278571
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 214286
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-15",
+      "refundMinor": 139286
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-16",
+      "refundMinor": 128571
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-02",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-18",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-08-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2027-03-08",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-01-31",
+      "refundMinor": 184050
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-01",
+      "refundMinor": 177477
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-02",
+      "refundMinor": 170904
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 131464
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-15",
+      "refundMinor": 85452
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-16",
+      "refundMinor": 78879
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-02",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-18",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-08-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2027-03-08",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-01-31",
+      "refundMinor": 999
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-01",
+      "refundMinor": 963
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-02",
+      "refundMinor": 928
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 714
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-15",
+      "refundMinor": 464
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-02-16",
+      "refundMinor": 428
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-02",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-03-18",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2026-08-20",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-02-01",
+      "coverageTo": "2026-02-28",
+      "cancelDate": "2027-03-08",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-09",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-10",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-11",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-17",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-25",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-07-29",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2027-02-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-09",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-10",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-11",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-17",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-24",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-25",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-07-29",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2027-02-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-09",
+      "refundMinor": 15337
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-10",
+      "refundMinor": 15167
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-11",
+      "refundMinor": 14996
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-17",
+      "refundMinor": 13974
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-24",
+      "refundMinor": 12781
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-25",
+      "refundMinor": 12610
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 10225
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-24",
+      "refundMinor": 7498
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-07-29",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2027-02-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-09",
+      "refundMinor": 15338
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-10",
+      "refundMinor": 15168
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-11",
+      "refundMinor": 14997
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-17",
+      "refundMinor": 13975
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-24",
+      "refundMinor": 12782
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-25",
+      "refundMinor": 12611
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 10225
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-24",
+      "refundMinor": 7499
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-07-29",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2027-02-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-09",
+      "refundMinor": 30000
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-10",
+      "refundMinor": 29667
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-11",
+      "refundMinor": 29333
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-17",
+      "refundMinor": 27333
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-24",
+      "refundMinor": 25000
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-25",
+      "refundMinor": 24667
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 20000
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-24",
+      "refundMinor": 14667
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-07-29",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2027-02-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-09",
+      "refundMinor": 300000
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-10",
+      "refundMinor": 296667
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-11",
+      "refundMinor": 293333
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-17",
+      "refundMinor": 273333
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-24",
+      "refundMinor": 250000
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-25",
+      "refundMinor": 246667
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 200000
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-24",
+      "refundMinor": 146667
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-07-29",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2027-02-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-09",
+      "refundMinor": 184050
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-10",
+      "refundMinor": 182005
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-11",
+      "refundMinor": 179960
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-17",
+      "refundMinor": 167690
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-24",
+      "refundMinor": 153375
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-25",
+      "refundMinor": 151330
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 122700
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-24",
+      "refundMinor": 89980
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-07-29",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2027-02-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-09",
+      "refundMinor": 999
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-10",
+      "refundMinor": 988
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-11",
+      "refundMinor": 977
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-17",
+      "refundMinor": 910
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-24",
+      "refundMinor": 832
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-01-25",
+      "refundMinor": 821
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-08",
+      "refundMinor": 666
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-02-24",
+      "refundMinor": 488
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2026-07-29",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-01-10",
+      "coverageTo": "2026-04-09",
+      "cancelDate": "2027-02-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-09",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-10",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-11",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-17",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-25",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-08",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-24",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-09-26",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 0,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2027-04-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-09",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-10",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-11",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-17",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-24",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-25",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-08",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-24",
+      "refundMinor": 1
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-09-26",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 1,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2027-04-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-09",
+      "refundMinor": 15337
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-10",
+      "refundMinor": 15295
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-11",
+      "refundMinor": 15253
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-17",
+      "refundMinor": 15001
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-24",
+      "refundMinor": 14707
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-25",
+      "refundMinor": 14665
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-08",
+      "refundMinor": 14076
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-24",
+      "refundMinor": 13404
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-09-26",
+      "refundMinor": 6891
+    },
+    {
+      "paidMinor": 15337,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2027-04-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-09",
+      "refundMinor": 15338
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-10",
+      "refundMinor": 15296
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-11",
+      "refundMinor": 15254
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-17",
+      "refundMinor": 15002
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-24",
+      "refundMinor": 14708
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-25",
+      "refundMinor": 14666
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-08",
+      "refundMinor": 14077
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-24",
+      "refundMinor": 13405
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-09-26",
+      "refundMinor": 6892
+    },
+    {
+      "paidMinor": 15338,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2027-04-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-09",
+      "refundMinor": 30000
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-10",
+      "refundMinor": 29918
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-11",
+      "refundMinor": 29836
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-17",
+      "refundMinor": 29342
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-24",
+      "refundMinor": 28767
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-25",
+      "refundMinor": 28685
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-08",
+      "refundMinor": 27534
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-24",
+      "refundMinor": 26219
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-09-26",
+      "refundMinor": 13479
+    },
+    {
+      "paidMinor": 30000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2027-04-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-09",
+      "refundMinor": 300000
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-10",
+      "refundMinor": 299178
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-11",
+      "refundMinor": 298356
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-17",
+      "refundMinor": 293425
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-24",
+      "refundMinor": 287671
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-25",
+      "refundMinor": 286849
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-08",
+      "refundMinor": 275342
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-24",
+      "refundMinor": 262192
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-09-26",
+      "refundMinor": 134795
+    },
+    {
+      "paidMinor": 300000,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2027-04-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-09",
+      "refundMinor": 184050
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-10",
+      "refundMinor": 183546
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-11",
+      "refundMinor": 183042
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-17",
+      "refundMinor": 180016
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-24",
+      "refundMinor": 176486
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-25",
+      "refundMinor": 175982
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-08",
+      "refundMinor": 168923
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-24",
+      "refundMinor": 160855
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-09-26",
+      "refundMinor": 82696
+    },
+    {
+      "paidMinor": 184050,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2027-04-14",
+      "refundMinor": 0
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-09",
+      "refundMinor": 999
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-10",
+      "refundMinor": 996
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-11",
+      "refundMinor": 994
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-17",
+      "refundMinor": 977
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-24",
+      "refundMinor": 958
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-03-25",
+      "refundMinor": 955
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-08",
+      "refundMinor": 917
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-04-24",
+      "refundMinor": 873
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2026-09-26",
+      "refundMinor": 449
+    },
+    {
+      "paidMinor": 999,
+      "coverageFrom": "2026-03-10",
+      "coverageTo": "2027-03-09",
+      "cancelDate": "2027-04-14",
+      "refundMinor": 0
+    }
+  ]
+}

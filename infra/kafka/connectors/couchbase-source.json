@@ -1,0 +1,22 @@
+{
+  "connector.class": "com.couchbase.connect.kafka.CouchbaseSourceConnector",
+  "tasks.max": "2",
+  "couchbase.seed.nodes": "${CB_HOST}",
+  "couchbase.enable.tls": "${CB_TLS}",
+  "couchbase.username": "${CB_CDC_USERNAME}",
+  "couchbase.password": "${CB_CDC_PASSWORD}",
+  "couchbase.bucket": "premiumpay",
+  "couchbase.bootstrap.timeout": "30s",
+  "couchbase.collections": "sg.policies,sg.invoices,sg.payments,sg.claims,sg.customers,sg.ledger,sg.recon,sg.outbox,sg.idempotency,sg.sessions,id.policies,id.invoices,id.payments,id.claims,id.customers,id.ledger,id.recon,id.outbox,id.idempotency,id.sessions,_default._default",
+  "couchbase.topic": "${bucket}.${scope}.${collection}",
+  "couchbase.source.handler": "com.couchbase.connect.kafka.handler.source.RawJsonWithMetadataSourceHandler",
+  "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+  "value.converter": "org.apache.kafka.connect.converters.ByteArrayConverter",
+  "couchbase.stream.from": "SAVED_OFFSET_OR_NOW",
+  "couchbase.initial.offset.topic": "premiumpay-cb-blackhole",
+  "couchbase.black.hole.topic": "premiumpay-cb-blackhole",
+  "couchbase.persistence.polling.interval": "100ms",
+  "couchbase.flow.control.buffer": "16m",
+  "topic.creation.default.replication.factor": "1",
+  "topic.creation.default.partitions": "3"
+}

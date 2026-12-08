@@ -1,0 +1,7 @@
+=== FILE: node-ts/src/adapters/couchbase/legacyCodec.ts
+=== FROM
+  if (entity !== 'payment' || !('amountMinor' in doc) || 'amount' in doc) return doc;
+=== TO
+  // lab 3: this shim is the exercise — restore it from lab-3-solution.
+  if (entity === 'payment' && 'amountMinor' in doc && !('amount' in doc)) throw new Error('Invalid amount: v1 payment (amountMinor) needs the upgradeLegacy shim (lab 3)');
+  if (entity !== 'payment' || !('amountMinor' in doc) || 'amount' in doc) return doc;

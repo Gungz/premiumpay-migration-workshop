@@ -1,0 +1,12 @@
+#cloud-config
+# B2 attendee VM (Ubuntu 24.04, 4 vCPU / 16 GB, 40 GB disk). Used by provision-b2.sh.
+# Restrict inbound 8091-8097, 11210, 18091-18097 to the venue / corporate egress IPs in your cloud security group.
+package_update: true
+packages: [docker.io, docker-compose-v2, git, jq, curl]
+runcmd:
+  - systemctl enable --now docker
+  - sysctl -w vm.swappiness=1
+  - mkdir -p /opt/premiumpay && cd /opt/premiumpay
+  - git clone ${REPO_URL} repo
+  - cd repo/infra/ee && printf 'CB_USERNAME=Administrator\nCB_PASSWORD=%s\nCB_APP_USERNAME=premiumpay_app\nCB_APP_PASSWORD=%s\nCB_RAM_DATA=4096\n' "${CB_PASSWORD}" "${CB_APP_PASSWORD}" > .env
+  - cd /opt/premiumpay/repo/infra/ee && docker compose up -d

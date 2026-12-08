@@ -1,0 +1,39 @@
+{
+  "_comment": "Deployment descriptors read by tools/deploy-eventing.ts, which builds Couchbase Eventing function definitions (Eventing REST API POST /api/v1/functions/{name}). ${SCOPE} expands to sg and id. On Capella, import the generated JSON from build/eventing/ through the UI (Data Tools > Eventing > Import).",
+  "metadata": { "bucket": "premiumpay", "scope": "_default", "collection": "eventing_meta" },
+  "functions": [
+    {
+      "name": "pp_payment_settled_${SCOPE}",
+      "code": "pp_payment_settled.js",
+      "perScope": true,
+      "source": { "bucket": "premiumpay", "scope": "${SCOPE}", "collection": "payments" },
+      "buckets": [
+        { "alias": "ledger", "bucket": "premiumpay", "scope": "${SCOPE}", "collection": "ledger", "access": "rw" },
+        { "alias": "customers", "bucket": "premiumpay", "scope": "${SCOPE}", "collection": "customers", "access": "rw" }
+      ],
+      "curl": [{ "alias": "crm", "urlEnv": "CRM_URL" }],
+      "timers": false
+    },
+    {
+      "name": "pp_grace_timers_${SCOPE}",
+      "code": "pp_grace_timers.js",
+      "perScope": true,
+      "source": { "bucket": "premiumpay", "scope": "${SCOPE}", "collection": "invoices" },
+      "buckets": [
+        { "alias": "invoices", "bucket": "premiumpay", "scope": "${SCOPE}", "collection": "invoices", "access": "r" },
+        { "alias": "policies", "bucket": "premiumpay", "scope": "${SCOPE}", "collection": "policies", "access": "rw" }
+      ],
+      "curl": [{ "alias": "crm", "urlEnv": "CRM_URL" }],
+      "timers": true
+    },
+    {
+      "name": "pp_recon_kickoff",
+      "code": "pp_recon_kickoff.js",
+      "perScope": false,
+      "source": { "bucket": "premiumpay", "scope": "_default", "collection": "control" },
+      "buckets": [],
+      "curl": [{ "alias": "app", "urlEnv": "APP_URL" }],
+      "timers": true
+    }
+  ]
+}

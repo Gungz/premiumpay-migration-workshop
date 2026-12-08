@@ -1,0 +1,25 @@
+=== FILE: node-ts/src/adapters/mongodb/mongoStore.ts
+=== FROM
+      lockForPayout: session
+        ? unavailable('lockForPayout')
+        : async (claimId, seconds) => {
+          const now = nowDate();
+          const token = `${process.pid}-${now.getTime()}-${Math.random().toString(36).slice(2, 10)}`;
+          const d = await this.coll('claim', marketOf(claimId)).findOneAndUpdate(
+            { _id: claimId, $or: [{ lease: null }, { 'lease.until': { $lte: now } }] },
+            { $set: { lease: { token, until: new Date(now.getTime() + Math.min(seconds, 30) * 1000) } }, $inc: { version: 1 } },
+            { returnDocument: 'after' },
+          );
+          const doc = d && 'value' in d && !('_id' in d) ? d.value : d; // driver 5 returned a ModifyResult
+          if (!doc) {
+            const exists = await this.coll('claim', marketOf(claimId)).findOne({ _id: claimId }, { projection: { _id: 1 } });
+            if (!exists) throw new NotFoundError('claim', claimId);
+            throw new LockedError('claim', claimId);
+          }
+          const c = this.dec<Claim>('claim', doc)!;
+          return { ...c, _rev: { v: doc.version, lease: token } } as Claim;
+        },
+=== TO
+      lockForPayout: session
+        ? unavailable('lockForPayout')
+        : async (claimId, seconds) => todo(`lockForPayout(${claimId}, ${seconds})`),

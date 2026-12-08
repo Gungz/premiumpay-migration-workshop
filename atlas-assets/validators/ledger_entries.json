@@ -1,0 +1,21 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "ledger_entries (append-only; balance per txnId is checked by migration-toolkit validate)",
+    "required": ["_id", "txnId", "market", "account", "side", "amount", "currency", "refType", "refId", "postedAt", "schemaVersion"],
+    "properties": {
+      "_id": { "bsonType": "string" },
+      "txnId": { "bsonType": "string" },
+      "market": { "enum": ["SG", "ID"] },
+      "account": { "enum": ["CASH_CLEARING", "PREMIUM_RECEIVABLE", "UNEARNED_PREMIUM", "POLICY_CREDIT", "REFUND_PAYABLE", "CLAIMS_EXPENSE", "CLAIMS_PAYABLE"] },
+      "side": { "enum": ["DR", "CR"] },
+      "amount": { "bsonType": "decimal", "description": "positive; Decimal128 only (no double)" },
+      "currency": { "enum": ["SGD", "IDR"] },
+      "refType": { "enum": ["INVOICE", "PAYMENT", "REFUND", "CLAIM", "PAYOUT", "WRITE_OFF"] },
+      "refId": { "bsonType": "string" },
+      "policyNo": { "bsonType": ["string", "null"] },
+      "postedAt": { "bsonType": "date" },
+      "schemaVersion": { "bsonType": ["int", "long"] }
+    }
+  }
+}

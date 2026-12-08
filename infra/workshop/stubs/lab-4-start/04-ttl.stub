@@ -1,0 +1,20 @@
+=== FILE: node-ts/src/adapters/mongodb/mongoStore.ts
+=== FROM
+    /** TTL collection insert: an expired document the TTL monitor has not deleted yet is replaced. */
+    const insertWithTtl = async (e: EntityName, m: Market, d: Doc, ttlSeconds: number): Promise<boolean> => {
+      const now = nowDate();
+      const doc = { ...d, expiresAt: new Date(now.getTime() + ttlSeconds * 1000) };
+      try {
+        await this.coll(e, m).insertOne(doc);
+        return true;
+      } catch (err) {
+        if (!isDup(err)) throw err;
+        const r = await this.coll(e, m).replaceOne({ _id: d._id, expiresAt: { $lte: now } }, doc);
+        return r.matchedCount === 1;
+      }
+    };
+    const getLive = async <T>(e: EntityName, m: Market, id: string) =>
+      stripRev(this.dec<T>(e, await this.coll(e, m).findOne({ _id: id, expiresAt: { $gt: nowDate() } })));
+=== TO
+    const insertWithTtl = async (e: EntityName, m: Market, d: Doc, ttlSeconds: number): Promise<boolean> => todo(`insertWithTtl(${e}, ${m})`);
+    const getLive = async <T>(e: EntityName, m: Market, id: string): Promise<T | null> => todo(`getLive(${e}, ${id})`);

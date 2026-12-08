@@ -1,0 +1,22 @@
+{
+  "name": "premiumpay-migration-toolkit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Couchbase -> MongoDB Atlas migration toolkit (TS): assess, export, transform + load, validate, offline rehearsal, Lab 6 CDC transform and reverse sync",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "assess": "node --experimental-strip-types src/cli.ts assess",
+    "export": "bash scripts/export.sh",
+    "export:extras": "node --experimental-strip-types src/cli.ts export-extras",
+    "totals": "node --experimental-strip-types src/cli.ts totals",
+    "migrate": "node --experimental-strip-types src/cli.ts migrate",
+    "validate": "node --experimental-strip-types src/cli.ts validate",
+    "rehearse": "node --max-old-space-size=6144 --experimental-strip-types src/cli.ts rehearse",
+    "cdc": "node --experimental-strip-types src/cdc/cdc-cli.ts",
+    "cdc:transform": "node --experimental-strip-types src/cdc/forward-service.ts",
+    "cdc:reverse": "node --experimental-strip-types src/cdc/reverse-service.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "optionalDependencies": { "couchbase": "^4.4.0", "kafkajs": "^2.2.4", "mongodb": "^6.10.0" }
+}

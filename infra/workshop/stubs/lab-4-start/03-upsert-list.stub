@@ -1,0 +1,15 @@
+=== FILE: node-ts/src/adapters/mongodb/mongoStore.ts
+=== FROM
+    /** Append-only and idempotent per _id, also inside a transaction (a duplicate insert would abort it). */
+    const upsertOnce = async (e: EntityName, m: Market, docs: Doc[]) => {
+      if (docs.length === 0) return;
+      await this.coll(e, m).bulkWrite(docs.map((d) => ({ updateOne: { filter: { _id: d._id }, update: { $setOnInsert: d }, upsert: true } })), { ...so, ordered: true });
+    };
+    const list = async <T>(e: EntityName, m: Market, filter: Doc, sort: Doc, limit = 0) => {
+      let cur = this.coll(e, m).find(filter, so).sort(sort);
+      if (limit) cur = cur.limit(limit);
+      return ((await cur.toArray()) as Doc[]).map((d) => this.dec<T>(e, d)!) as T[];
+    };
+=== TO
+    const upsertOnce = async (e: EntityName, m: Market, docs: Doc[]): Promise<void> => todo(`upsertOnce(${e}, ${m})`);
+    const list = async <T>(e: EntityName, m: Market, filter: Doc, sort: Doc, limit = 0): Promise<T[]> => todo(`list(${e}, ${m})`);

@@ -1,0 +1,16 @@
+=== FILE: node-ts/src/adapters/mongodb/mongoStore.ts
+=== FROM
+    const get = async <T>(e: EntityName, id: string) => this.dec<T>(e, await this.coll(e, marketOf(id)).findOne({ _id: id }, so));
+    const insert = async <T>(e: EntityName, id: string, v: Doc): Promise<T> => {
+      try {
+        await this.coll(e, marketOf(id)).insertOne(this.enc(e, v, 1), so);
+      } catch (err) {
+        if (isDup(err)) throw new DuplicateKeyError(`${COLLECTIONS[e]}/${id}`);
+        throw err;
+      }
+      return { ...v, _rev: 1 } as T;
+    };
+=== TO
+    // lab 4: implement the KV primitives (module 3 slides; answer key: lab-4-solution).
+    const get = async <T>(e: EntityName, id: string): Promise<T | null> => todo(`get(${e}, ${id})`);
+    const insert = async <T>(e: EntityName, id: string, v: Doc): Promise<T> => todo(`insert(${e}, ${id})`);

@@ -1,0 +1,81 @@
+# Lab 6 CDC pipeline (plan section 5.2), instructor demo / take-home:
+#
+#   Couchbase (B2 EE VM or the shared Capella cluster)
+#     -> connect: kafka-connect-couchbase source      topics premiumpay.<scope>.<collection>
+#     -> cdc-transform: migration-toolkit transformRecord, the bulk loader's own code
+#                                                     topic premiumpay-atlas-changes (MongoDB change events)
+#     -> connect: mongo-kafka-connect sink             Atlas, replaceOne/deleteOne by _id
+#
+#   docker compose -f infra/kafka/docker-compose.yml up -d --build      (add --profile ui for Kafka UI)
+# Then follow infra/kafka/README.md (runbook). Couchbase and Atlas are external; this host must reach
+# both (Atlas IP access list!). Single broker, replication factor 1, no persistence: a demo stack.
+name: premiumpay-cdc
+
+services:
+  kafka:
+    image: apache/kafka:3.9.1
+    hostname: kafka
+    ports:
+      - "9092:9092"
+    environment:
+      CLUSTER_ID: 4L6g3nShT-eMCtK--X86sw
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:29092,EXTERNAL://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:29092,EXTERNAL://${KAFKA_EXTERNAL_HOST:-localhost}:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3
+      # Couchbase items go up to 20 MB; Kafka's default is 1 MB.
+      KAFKA_MESSAGE_MAX_BYTES: 26214400
+      # Retention must outlast the snapshot load: the sink replays the backlog after it.
+      KAFKA_LOG_RETENTION_HOURS: 168
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:29092 >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 24
+
+  connect:
+    build: ./connect
+    depends_on:
+      kafka: { condition: service_healthy }
+    ports:
+      - "8083:8083"
+    environment:
+      KAFKA_HEAP_OPTS: "-Xms512m -Xmx2g"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8083'"]
+      interval: 5s
+      timeout: 5s
+      retries: 36
+
+  cdc-transform:
+    build: ./cdc-transform
+    depends_on:
+      kafka: { condition: service_healthy }
+    volumes:
+      - ../..:/repo:ro
+    environment:
+      KAFKA_BROKERS: kafka:29092
+      MONGODB_DB_PREFIX: ${MONGODB_DB_PREFIX:-premiumpay_}
+    restart: unless-stopped
+
+  kafka-ui:
+    profiles: [ui]
+    image: ghcr.io/kafbat/kafka-ui:latest
+    depends_on:
+      kafka: { condition: service_healthy }
+    ports:
+      - "8088:8080"   # the PremiumPay API already uses 8080
+    environment:
+      KAFKA_CLUSTERS_0_NAME: premiumpay-cdc
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+      KAFKA_CLUSTERS_0_KAFKACONNECT_0_NAME: connect
+      KAFKA_CLUSTERS_0_KAFKACONNECT_0_ADDRESS: http://connect:8083

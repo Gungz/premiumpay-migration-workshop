@@ -1,0 +1,8 @@
+=== FILE: node-ts/src/adapters/mongodb/mongoStore.ts
+=== FROM
+      unlock: async (c) => {
+        const token = leaseOf(c._rev);
+        if (token) await this.coll('claim', c.market).updateOne({ _id: c.claimId, 'lease.token': token }, { $unset: { lease: '' } }, so);
+      },
+=== TO
+      unlock: async (c) => todo(`unlock(${c.claimId})`),

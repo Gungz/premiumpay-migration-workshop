@@ -1,0 +1,42 @@
+{
+  "_comment": "Applied to premiumpay_sg and premiumpay_id by tools/setup-atlas.ts. Each index names the query it serves and the Couchbase GSI it replaces (couchbase-assets/gsi/indexes.sql). Ordered Equality, Sort, Range.",
+  "collections": {
+    "invoices": [
+      { "key": { "policyNo": 1, "dueDate": 1, "_id": 1 }, "name": "policy_due", "replaces": "ix_inv_policy_due", "serves": "listByPolicy, policy360 $lookup" },
+      { "key": { "status": 1, "graceEndsAt": 1 }, "name": "open_grace", "replaces": "ix_inv_open_grace", "serves": "lapse sweep (Scheduled Trigger)", "partialFilterExpression": { "status": { "$in": ["OPEN", "PARTIAL"] } } },
+      { "key": { "status": 1, "dueDate": 1 }, "name": "aging", "replaces": "ix_inv_aging", "serves": "aging report" },
+      { "key": { "invoiceNumber": 1 }, "name": "invoice_number_unique", "unique": true, "serves": "uniqueness the legacy app never enforced" }
+    ],
+    "payments": [
+      { "key": { "policyNo": 1, "createdAt": -1 }, "name": "policy_created", "replaces": "ix_pay_policy_created", "serves": "listByPolicy, policy360" },
+      { "key": { "status": 1, "settledAt": 1, "method": 1 }, "name": "settled", "replaces": "ix_pay_settled", "serves": "collections dashboard, recon candidates" },
+      { "key": { "gatewayRef": 1 }, "name": "gateway_ref", "sparse": true, "serves": "recon by reference" }
+    ],
+    "claims": [
+      { "key": { "policyNo": 1, "submittedAt": -1 }, "name": "policy_submitted", "replaces": "ix_claim_policy", "serves": "policy360" },
+      { "key": { "payouts.status": 1, "payouts.settledAt": 1 }, "name": "payouts_settled", "replaces": "ix_claim_payouts_settled (array index)", "serves": "recon candidates" }
+    ],
+    "ledger_entries": [
+      { "key": { "policyNo": 1, "postedAt": 1 }, "name": "policy_posted", "replaces": "ix_ledger_policy" },
+      { "key": { "refId": 1 }, "name": "ref", "replaces": "ix_ledger_ref" },
+      { "key": { "txnId": 1 }, "name": "txn", "serves": "balance validation" }
+    ],
+    "outbox": [
+      { "key": { "publishedAt": 1, "createdAt": 1 }, "name": "unpublished", "partialFilterExpression": { "publishedAt": null }, "serves": "outbox relay" }
+    ],
+    "idempotency_keys": [
+      { "key": { "expiresAt": 1 }, "name": "ttl", "expireAfterSeconds": 0, "replaces": "collection max-ttl 86400" }
+    ],
+    "payment_sessions": [
+      { "key": { "expiresAt": 1 }, "name": "ttl", "expireAfterSeconds": 0, "replaces": "collection max-ttl 900" }
+    ],
+    "customers": [],
+    "policies": [
+      { "key": { "customerId": 1 }, "name": "customer" },
+      { "key": { "status": 1, "lapsedAt": 1 }, "name": "status_lapsed" }
+    ],
+    "recon_runs": [
+      { "key": { "statementDate": -1 }, "name": "statement_date" }
+    ]
+  }
+}

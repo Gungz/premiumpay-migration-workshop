@@ -1,0 +1,27 @@
+=== FILE: node-ts/src/adapters/mongodb/mongoStore.ts
+=== FROM
+  async transaction<T>(fn: (tx: TxRepositories) => Promise<T>): Promise<T> {
+    const session = this.client.startSession();
+    try {
+      let result!: T;
+      await session.withTransaction(async () => {
+        result = await fn(this.buildRepos(session));
+      }, TX_OPTIONS);
+      return result;
+    } catch (err) {
+      if (err instanceof AppError) throw err;
+      if (isDup(err)) throw new DuplicateKeyError(String((err as Error).message));
+      const labels = (err as { errorLabels?: string[]; errorLabelSet?: Set<string> });
+      if (labels.errorLabels?.includes('TransientTransactionError') || labels.errorLabelSet?.has('TransientTransactionError')) {
+        throw new ConcurrencyError('transaction kept conflicting with concurrent writers');
+      }
+      throw err;
+    } finally {
+      await session.endSession();
+    }
+  }
+=== TO
+  async transaction<T>(fn: (tx: TxRepositories) => Promise<T>): Promise<T> {
+    void fn;
+    throw new Error('lab 4: implement transaction() (module 3: sessions + withTransaction)');
+  }

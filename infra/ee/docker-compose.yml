@@ -1,0 +1,34 @@
+# Couchbase Server Enterprise Edition 8.0, single node, for an instructor-hosted B2 VM
+# (4 vCPU / 16 GB). One stack per attendee or per pair. Licensing: evaluation and training use on
+# instructor-controlled infrastructure; nothing is installed on attendee laptops.
+services:
+  couchbase:
+    image: couchbase/server:enterprise-8.0.3
+    container_name: pp-couchbase
+    restart: unless-stopped
+    ports:
+      - "8091-8097:8091-8097"   # Web Console, REST, Query 8093, Search 8094, Analytics 8095, Eventing 8096, Backup 8097
+      - "9123:9123"
+      - "11207:11207"
+      - "11210:11210"           # KV (SDK)
+      - "18091-18097:18091-18097"
+    volumes:
+      - cbdata:/opt/couchbase/var
+    ulimits:
+      nofile: { soft: 200000, hard: 200000 }
+  init:
+    image: couchbase/server:enterprise-8.0.3
+    depends_on: [couchbase]
+    entrypoint: ["/bin/bash", "/init/init-cluster.sh"]
+    environment:
+      CB_HOST: couchbase
+      CB_USERNAME: ${CB_USERNAME:-Administrator}
+      CB_PASSWORD: ${CB_PASSWORD:?set CB_PASSWORD in .env}
+      CB_APP_USERNAME: ${CB_APP_USERNAME:-premiumpay_app}
+      CB_APP_PASSWORD: ${CB_APP_PASSWORD:?set CB_APP_PASSWORD in .env}
+      CB_RAM_DATA: ${CB_RAM_DATA:-4096}
+    volumes:
+      - ./init-cluster.sh:/init/init-cluster.sh:ro
+    restart: "no"
+volumes:
+  cbdata: {}

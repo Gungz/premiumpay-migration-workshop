@@ -1,0 +1,90 @@
+{
+  "type": "fulltext-index",
+  "name": "pp_customers_id",
+  "sourceType": "gocbcore",
+  "sourceName": "premiumpay",
+  "planParams": {
+    "indexPartitions": 1,
+    "numReplicas": 0
+  },
+  "params": {
+    "doc_config": {
+      "mode": "scope.collection.type_field",
+      "type_field": "type",
+      "docid_prefix_delim": "",
+      "docid_regexp": ""
+    },
+    "mapping": {
+      "default_analyzer": "standard",
+      "default_datetime_parser": "dateTimeOptional",
+      "default_field": "_all",
+      "default_mapping": {
+        "enabled": false,
+        "dynamic": false
+      },
+      "default_type": "_default",
+      "index_dynamic": false,
+      "store_dynamic": false,
+      "docvalues_dynamic": false,
+      "type_field": "_type",
+      "types": {
+        "id.customers": {
+          "enabled": true,
+          "dynamic": false,
+          "properties": {
+            "fullName": {
+              "enabled": true,
+              "dynamic": false,
+              "fields": [
+                {
+                  "name": "fullName",
+                  "type": "text",
+                  "analyzer": "standard",
+                  "index": true,
+                  "store": false,
+                  "include_term_vectors": false,
+                  "include_in_all": true
+                }
+              ]
+            },
+            "email": {
+              "enabled": true,
+              "dynamic": false,
+              "fields": [
+                {
+                  "name": "email",
+                  "type": "text",
+                  "analyzer": "keyword",
+                  "index": true,
+                  "store": false,
+                  "include_term_vectors": false,
+                  "include_in_all": true
+                }
+              ]
+            },
+            "city": {
+              "enabled": true,
+              "dynamic": false,
+              "fields": [
+                {
+                  "name": "city",
+                  "type": "text",
+                  "analyzer": "standard",
+                  "index": true,
+                  "store": false,
+                  "include_term_vectors": false,
+                  "include_in_all": true
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "store": {
+      "indexType": "scorch",
+      "segmentVersion": 16
+    }
+  },
+  "sourceParams": {}
+}

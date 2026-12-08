@@ -1,0 +1,12 @@
+{
+  "name": "premiumpay-workshop-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PremiumPay workshop UI: presenter slides, attendee lab guide and offline live demos for the Couchbase -> MongoDB Atlas migration day",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "start": "node --experimental-strip-types server/server.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  }
+}

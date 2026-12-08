@@ -1,0 +1,38 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "title": "payments (PremiumPay target, schemaVersion 2)",
+    "required": ["_id", "market", "policyNo", "customerId", "amount", "currency", "method", "status", "createdAt", "allocations", "credit", "version", "schemaVersion"],
+    "properties": {
+      "_id": { "bsonType": "string", "pattern": "^(SG|ID)-PAY-" },
+      "market": { "enum": ["SG", "ID"] },
+      "policyNo": { "bsonType": "string", "pattern": "^(SG|ID)-POL-\\d+$" },
+      "customerId": { "bsonType": "string", "pattern": "^(SG|ID)-\\d+$", "description": "no cust:: prefix after migration" },
+      "amount": { "bsonType": "decimal" },
+      "credit": { "bsonType": "decimal" },
+      "currency": { "enum": ["SGD", "IDR"] },
+      "method": { "enum": ["CARD", "BANK_TRANSFER", "VIRTUAL_ACCOUNT", "QR"] },
+      "status": { "enum": ["PENDING", "SETTLED", "FAILED"] },
+      "idempotencyKey": { "bsonType": ["string", "null"] },
+      "gatewayRef": { "bsonType": ["string", "null"] },
+      "createdAt": { "bsonType": "date" },
+      "settledAt": { "bsonType": ["date", "null"] },
+      "failedAt": { "bsonType": ["date", "null"] },
+      "allocations": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "required": ["invoiceId", "amount", "fullyPaid", "coverageTo"],
+          "properties": {
+            "invoiceId": { "bsonType": "string" },
+            "amount": { "bsonType": "decimal" },
+            "fullyPaid": { "bsonType": "bool" },
+            "coverageTo": { "bsonType": "date" }
+          }
+        }
+      },
+      "version": { "bsonType": ["int", "long"], "minimum": 1 },
+      "schemaVersion": { "bsonType": ["int", "long"], "minimum": 2 }
+    }
+  }
+}

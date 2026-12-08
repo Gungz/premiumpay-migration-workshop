@@ -104,32 +104,12 @@ export class MongoStore implements DataStore {
     const so = session ? { session } : {};
     const nowDate = () => new Date(this.now());
 
-    const get = async <T>(e: EntityName, id: string) => this.dec<T>(e, await this.coll(e, marketOf(id)).findOne({ _id: id }, so));
-    const insert = async <T>(e: EntityName, id: string, v: Doc): Promise<T> => {
-      try {
-        await this.coll(e, marketOf(id)).insertOne(this.enc(e, v, 1), so);
-      } catch (err) {
-        if (isDup(err)) throw new DuplicateKeyError(`${COLLECTIONS[e]}/${id}`);
-        throw err;
-      }
-      return { ...v, _rev: 1 } as T;
-    };
-    const update = async <T>(e: EntityName, id: string, v: Doc): Promise<T> => {
-      if (v._rev === undefined) throw new Error(`${e} ${id}: update() needs an entity loaded from this store (missing _rev)`);
-      const ver = versionOf(v._rev);
-      const filter: Doc = { _id: id, version: ver };
-      if (e === 'claim') {
-        // Respect another worker's lease (the getAndLock equivalent); the holder's update clears it.
-        const token = leaseOf(v._rev);
-        filter.$or = [{ lease: null }, { 'lease.until': { $lte: nowDate() } }, ...(token ? [{ 'lease.token': token }] : [])];
-      }
-      const r = await this.coll(e, marketOf(id)).replaceOne(filter, this.enc(e, v, ver + 1), so);
-      if (r.matchedCount === 1) return { ...v, _rev: ver + 1 } as T;
-      const cur = await this.coll(e, marketOf(id)).findOne({ _id: id }, so);
-      if (!cur) throw new NotFoundError(e, id);
-      if (cur.version === ver && e === 'claim') throw new LockedError('claim', id);
-      throw new ConcurrencyError(`${e} ${id} was modified concurrently (version ${ver} is stale)`);
-    };
+    // lab 4: implement the KV primitives (module 3 slides; answer key: lab-4-solution).
+    const get = async <T>(e: EntityName, id: string): Promise<T | null> => todo(`get(${e}, ${id})`);
+    const insert = async <T>(e: EntityName, id: string, v: Doc): Promise<T> => todo(`insert(${e}, ${id})`);
+
+    const update = async <T>(e: EntityName, id: string, v: Doc): Promise<T> => todo(`update(${e}, ${id})`);
+
     const entity = <T extends Doc>(e: EntityName) => {
       const idf = ID_FIELD[e]!;
       return {
@@ -138,16 +118,9 @@ export class MongoStore implements DataStore {
         update: (v: T) => update<T>(e, String(v[idf]), v),
       };
     };
-    /** Append-only and idempotent per _id, also inside a transaction (a duplicate insert would abort it). */
-    const upsertOnce = async (e: EntityName, m: Market, docs: Doc[]) => {
-      if (docs.length === 0) return;
-      await this.coll(e, m).bulkWrite(docs.map((d) => ({ updateOne: { filter: { _id: d._id }, update: { $setOnInsert: d }, upsert: true } })), { ...so, ordered: true });
-    };
-    const list = async <T>(e: EntityName, m: Market, filter: Doc, sort: Doc, limit = 0) => {
-      let cur = this.coll(e, m).find(filter, so).sort(sort);
-      if (limit) cur = cur.limit(limit);
-      return ((await cur.toArray()) as Doc[]).map((d) => this.dec<T>(e, d)!) as T[];
-    };
+    const upsertOnce = async (e: EntityName, m: Market, docs: Doc[]): Promise<void> => todo(`upsertOnce(${e}, ${m})`);
+    const list = async <T>(e: EntityName, m: Market, filter: Doc, sort: Doc, limit = 0): Promise<T[]> => todo(`list(${e}, ${m})`);
+
     const unavailable = (what: string) => async (): Promise<never> => {
       throw new Error(`${what} is not available inside a transaction`);
     };
@@ -162,27 +135,10 @@ export class MongoStore implements DataStore {
       ...(entity<Claim & Doc>('claim') as Pick<ClaimRepository, 'get' | 'insert' | 'update'>),
       lockForPayout: session
         ? unavailable('lockForPayout')
-        : async (claimId, seconds) => {
-          const now = nowDate();
-          const token = `${process.pid}-${now.getTime()}-${Math.random().toString(36).slice(2, 10)}`;
-          const d = await this.coll('claim', marketOf(claimId)).findOneAndUpdate(
-            { _id: claimId, $or: [{ lease: null }, { 'lease.until': { $lte: now } }] },
-            { $set: { lease: { token, until: new Date(now.getTime() + Math.min(seconds, 30) * 1000) } }, $inc: { version: 1 } },
-            { returnDocument: 'after' },
-          );
-          const doc = d && 'value' in d && !('_id' in d) ? d.value : d; // driver 5 returned a ModifyResult
-          if (!doc) {
-            const exists = await this.coll('claim', marketOf(claimId)).findOne({ _id: claimId }, { projection: { _id: 1 } });
-            if (!exists) throw new NotFoundError('claim', claimId);
-            throw new LockedError('claim', claimId);
-          }
-          const c = this.dec<Claim>('claim', doc)!;
-          return { ...c, _rev: { v: doc.version, lease: token } } as Claim;
-        },
-      unlock: async (c) => {
-        const token = leaseOf(c._rev);
-        if (token) await this.coll('claim', c.market).updateOne({ _id: c.claimId, 'lease.token': token }, { $unset: { lease: '' } }, so);
-      },
+        : async (claimId, seconds) => todo(`lockForPayout(${claimId}, ${seconds})`),
+
+      unlock: async (c) => todo(`unlock(${c.claimId})`),
+
       getByPayoutId: async (payoutId) => {
         const c = await get<Claim>('claim', claimIdOfPayout(payoutId));
         return c && c.payouts.some((p) => p.payoutId === payoutId) ? c : null;
@@ -207,21 +163,9 @@ export class MongoStore implements DataStore {
         },
     };
 
-    /** TTL collection insert: an expired document the TTL monitor has not deleted yet is replaced. */
-    const insertWithTtl = async (e: EntityName, m: Market, d: Doc, ttlSeconds: number): Promise<boolean> => {
-      const now = nowDate();
-      const doc = { ...d, expiresAt: new Date(now.getTime() + ttlSeconds * 1000) };
-      try {
-        await this.coll(e, m).insertOne(doc);
-        return true;
-      } catch (err) {
-        if (!isDup(err)) throw err;
-        const r = await this.coll(e, m).replaceOne({ _id: d._id, expiresAt: { $lte: now } }, doc);
-        return r.matchedCount === 1;
-      }
-    };
-    const getLive = async <T>(e: EntityName, m: Market, id: string) =>
-      stripRev(this.dec<T>(e, await this.coll(e, m).findOne({ _id: id, expiresAt: { $gt: nowDate() } })));
+    const insertWithTtl = async (e: EntityName, m: Market, d: Doc, ttlSeconds: number): Promise<boolean> => todo(`insertWithTtl(${e}, ${m})`);
+    const getLive = async <T>(e: EntityName, m: Market, id: string): Promise<T | null> => todo(`getLive(${e}, ${id})`);
+
 
     return {
       policies: entity<Policy & Doc>('policy') as Repositories['policies'],
@@ -253,12 +197,8 @@ export class MongoStore implements DataStore {
       },
       counters: {
         // Atomic $inc on a counters document (replaces the Couchbase binary counter).
-        next: async (name, n = 1) => {
-          const m = (/::(SG|ID)$/.exec(name)?.[1] ?? 'SG') as Market;
-          const r = await this.coll('counters', m).findOneAndUpdate({ _id: name }, { $inc: { seq: n } }, { upsert: true, returnDocument: 'after' });
-          const doc = r && 'value' in r && !('_id' in r) ? r.value : r;
-          return Number(doc.seq);
-        },
+        next: async (name, n = 1) => todo(`counters.next(${name})`),
+
       },
       recon: {
         insert: async (run) => {
@@ -283,25 +223,10 @@ export class MongoStore implements DataStore {
   // ---- transactions -----------------------------------------------------
 
   async transaction<T>(fn: (tx: TxRepositories) => Promise<T>): Promise<T> {
-    const session = this.client.startSession();
-    try {
-      let result!: T;
-      await session.withTransaction(async () => {
-        result = await fn(this.buildRepos(session));
-      }, TX_OPTIONS);
-      return result;
-    } catch (err) {
-      if (err instanceof AppError) throw err;
-      if (isDup(err)) throw new DuplicateKeyError(String((err as Error).message));
-      const labels = (err as { errorLabels?: string[]; errorLabelSet?: Set<string> });
-      if (labels.errorLabels?.includes('TransientTransactionError') || labels.errorLabelSet?.has('TransientTransactionError')) {
-        throw new ConcurrencyError('transaction kept conflicting with concurrent writers');
-      }
-      throw err;
-    } finally {
-      await session.endSession();
-    }
+    void fn;
+    throw new Error('lab 4: implement transaction() (module 3: sessions + withTransaction)');
   }
+
 
   // ---- read models ------------------------------------------------------
 

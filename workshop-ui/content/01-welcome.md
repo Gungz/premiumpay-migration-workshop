@@ -14,6 +14,10 @@ summary: What we build today, how the day runs, and the legacy PremiumPay app ru
 
 An insurance payments platform: premium collection, refunds, claim payouts, a double-entry ledger and bank reconciliation, in Singapore (SGD) and Indonesia (IDR).
 
+:::image repo-qr qr title="Scan to clone the repository"
+**github.com/Gungz/premiumpay-migration-workshop** — [github.com/Gungz/premiumpay-migration-workshop](https://github.com/Gungz/premiumpay-migration-workshop)
+:::
+
 About 35% slides, 65% labs. Bring questions about **your** application.
 
 :::notes
@@ -59,6 +63,10 @@ The success criterion of every lab is the same: the shared contract test suite p
 
 Every lab has checkpoint branches (`lab-N-start`, `lab-N-solution`): if you fall behind, jump ahead and keep going.
 
+:::notes
+Consequence to land: nobody can see the whole day from one lab — the labs build on each other's outputs (Lab 1's inventory feeds Lab 2's worksheet; Lab 1's export feeds Lab 3). Falling behind is normal; the branches exist so it never becomes fatal. Point at the agenda clock in the footer: it compares against this table, so the room always knows whether to speed up.
+:::
+
 ---
 
 ## PremiumPay: what the business does
@@ -81,6 +89,22 @@ Every lab has checkpoint branches (`lab-N-start`, `lab-N-solution`): if you fall
 :::
 
 The flows were chosen so that every migration concern shows up at least once.
+
+:::notes
+Consequence of the design: nothing here is exotic — but every flow forces one migration problem to surface: money as strings/floats (Decimal128), dd/MM/yyyy dates (Date), webhook replays (idempotency), grace timers (TTL/scheduler), refunds (server-side logic), ledger (audit + transactions). When an attendee asks "does MY app have this?", the answer is usually yes for at least two of these columns — that is the takeaway to hand them.
+:::
+
+---
+
+## The PremiumPay architecture today
+
+:::image architecture-today title="The PremiumPay architecture today"
+The CRM call is best-effort cURL, the ledger is written by Eventing after the commit, and XDCR active-active has no direct Atlas equivalent — the consequences the migration has to close.
+:::
+
+:::notes
+The "before" picture — walk it top to bottom: the API's services own the business logic; the DATABASE owns the server-side machinery (SQL++, UDFs, FTS, Eventing), and that ownership is what the migration changes. Point at the two flows with consequences: the CRM call is a best-effort cURL from Eventing (a crash between commit and handler = money moved, books did not), and the ledger is written by Eventing too — asynchronously, with a window. The bottom arrow (XDCR active-active to DR) has NO direct Atlas equivalent — that is a Module 5 decision, noted here so nobody is surprised later. This slide is the first of three pictures the customer takes home: today (this), the target (Module 1), and the path between them (Module 5).
+:::
 
 ---
 
@@ -141,6 +165,10 @@ Your VM runs Data, Query, Index, Search and Eventing. The bucket has 0 replicas,
 
 Choose your option in the top bar: the guide then shows only your call-outs.
 
+:::notes
+Consequences to make explicit: on Option A (free tier) there is NO Eventing service — the app emulates it in post-commit mode (ledger written just after commit, NOT atomically), and maxTTL/ephemeral buckets cannot be shown at all. On Option B the VM has 0 replicas: single-node durability semantics, and Eventing is hands-on. Either way the labs are identical — but attendees should know which behaviours they are seeing live versus emulated, because production has neither limitation.
+:::
+
 ---
 
 ## How the labs work
@@ -165,4 +193,8 @@ npm run load:couchbase -- --profile small
 
 :::tip
 Stuck for more than five minutes? Check out the next `lab-N-start` branch and carry on. The labs build on the repository, not on your previous answers.
+:::
+
+:::notes
+Consequences for the day: the pre-work check is not optional — `npm install` downloads the Couchbase native binary, and a broken toolchain costs an attendee the first lab. The seed MUST run with `--as-of today`: yesterday's dataset has already-expired TTL documents, so the idempotency/expiry traps silently disappear from Labs 1 and 3 — the most common "my lab output differs from my neighbour's" cause.
 :::

@@ -57,7 +57,7 @@ const CALLOUTS: Record<string, string> = {
   'option-b': 'Option B · Enterprise Edition 8.0',
   answer: 'Answer key',
 };
-const CONTAINERS = new Set([...Object.keys(CALLOUTS), 'notes', 'guide-only', 'slides-only', 'compare', 'col', 'live']);
+const CONTAINERS = new Set([...Object.keys(CALLOUTS), 'notes', 'guide-only', 'slides-only', 'compare', 'col', 'live', 'image']);
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const slug = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -222,6 +222,16 @@ function container(name: string, args: string, inner: string[], st: State): stri
     st.panels.push(panel);
     const a = parseAttrs(rest.join(' '));
     return `<div class="live" data-panel="${esc(panel)}" data-args="${esc(JSON.stringify(a))}"><div class="live-fallback">${renderBlocks(inner, st)}</div></div>`;
+  }
+  if (name === 'image') {
+    // :::image <name-in-public> [qr] [title="…"] — serves public/<name>.svg; inner markdown is the caption.
+    const [img, ...rest] = args.trim().split(/\s+/);
+    if (!img) throw new Error(':::image needs a file name from public/');
+    if (!/^[\w.-]+$/.test(img)) throw new Error(`:::image: invalid file name ${img}`);
+    const a = parseAttrs(rest.join(' '));
+    const caption = inner.length ? renderBlocks(inner, st) : '';
+    const cls = a.qr ? ' diagram-qr' : '';
+    return `<figure class="diagram${cls}"><img src="/${esc(img)}.svg" alt="${esc(a.title ?? img)}">${a.title ? `<figcaption>${inline(a.title)}</figcaption>` : ''}${caption}</figure>`;
   }
   const body = renderBlocks(inner, st);
   if (name === 'compare') return `<div class="compare">${body}</div>`;

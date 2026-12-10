@@ -94,6 +94,11 @@ The reverse sync writes the legacy app's own shapes: key prefixes, `type`, float
 * Couchbase transactions reach DCP one document at a time, so during sync Atlas can briefly show half a transaction. Only the frozen, settled state is validated.
 * Side-effect ownership moves exactly once: Couchbase Eventing (or the Capella app's post-commit emulation) before the flip, Atlas Triggers after it.
 
+## Troubleshooting
+
+* **`status` shows `UNASSIGNED`** — the connector's config exists but no worker holds its task. Benign for ~30 s after a config apply or worker restart (a rebalance is in flight). If it persists: `docker compose -f infra/kafka/docker-compose.yml ps` (is the `connect` worker up and healthy?) and `docker compose logs connect --tail 50` (look for rebalance/session-timeout errors — laptop sleep causes exactly this). Then re-apply the config: `npm run cdc -- source` (or `sink`), or remove and re-apply (`delete` + re-apply). Note: `npm run cdc -- restart` only restarts **FAILED** tasks (`onlyFailed=true`) — it does not rescue `UNASSIGNED`.
+* **`lag` never settles, DLQ > 0** — inspect the DLQ records before the cutover; the trace line under `status` names the failure.
+
 ## Open items for the dry run
 
 * Pull and boot the Connect image. Confirm both plugins load (`GET :8083/connector-plugins`) and that the sink parses the canonical Extended JSON.

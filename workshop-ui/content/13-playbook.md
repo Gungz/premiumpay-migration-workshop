@@ -12,6 +12,10 @@ summary: The five-phase playbook applied to your applications, open questions, a
 
 # Migration playbook, Q&A, next steps
 
+:::notes
+Consequence framing for the wrap-up: today was a complete rehearsal of phases 1–5 on a small dataset. The customer's next decision is which application becomes phase 2's vertical slice — everything shown today transfers, including the tooling (`assess`, the pipeline, the contract tests) and this UI's guides.
+:::
+
 ---
 
 ## The playbook: what you did today, in order
@@ -23,6 +27,10 @@ summary: The five-phase playbook applied to your applications, open questions, a
 | **3. Dry run** | Lab 3 and Module 5 rehearsals | Full-size export, timed load, validation report, cutover rehearsal including rollback |
 | **4. Migrate** | Bulk (Lab 3) or CDC (Lab 6) | Choose by data size and the downtime you can accept |
 | **5. Validate** | Counts, control totals, ledger balance, sample diff, contract tests | Sign-off by finance and the application owners before the flip |
+
+:::notes
+Consequence of the playbook shape: each phase produces an ARTIFACT the next phase consumes (inventory → model → rehearsal report → runbook → sign-off), so progress is measurable and a phase can be redone without restarting the project. Skipping a phase does not save its time — it moves its cost into production incidents, where it is 10× larger.
+:::
 
 ---
 
@@ -37,6 +45,10 @@ summary: The five-phase playbook applied to your applications, open questions, a
 - [ ] Logic moved: UDFs → services with golden parity tests; Eventing → transactions + Triggers
 - [ ] Concurrency: CAS → `version`; `getAndLock` → leases; transaction retries
 - [ ] Cutover runbook with a rehearsed rollback, and a named owner for every side effect
+
+:::notes
+Consequence: this checklist IS the project plan — each box is a deliverable with an owner. The three that fail most often in real projects: control totals not agreed with finance BEFORE the load (the flip stalls), the repository seam not in place (the refactor becomes a rewrite), and no named owner per side effect (double or lost CRM calls after cutover).
+:::
 
 ---
 
@@ -62,6 +74,10 @@ Capture answers on the whiteboard. They feed the follow-up: scope of the POC, wh
 - **Dry run** with production-sized data before any date is fixed.
 
 References: [cbexport json](https://docs.couchbase.com/server/current/tools/cbexport-json.html) · [Couchbase Kafka connector](https://docs.couchbase.com/kafka-connector/current/) · [MongoDB Kafka sink CDC](https://www.mongodb.com/docs/kafka-connector/current/sink-connector/fundamentals/change-data-capture/) · [Atlas Triggers](https://www.mongodb.com/docs/atlas/atlas-ui/triggers/) · [TTL indexes](https://www.mongodb.com/docs/manual/tutorial/expire-data/)
+
+:::notes
+Consequence of "take the repository home": the labs keep working offline (`npm run rehearse`, the UI demos) — the customer can re-run the whole day against their own export without any cluster. The POC ask is deliberately small: ONE application, `assess` on its data, control totals agreed with finance — that is the minimum that turns this workshop into a project plan.
+:::
 
 ---
 

@@ -14,6 +14,10 @@ summary: Types, keys, embedding versus referencing, versioning and schema valida
 
 Model for the queries the business runs, with exact money, real dates, and a schema the database enforces.
 
+:::notes
+Consequence framing: on Couchbase, the document shape was a convention nobody enforced; on MongoDB, the model is ENFORCED (validators, types). Everything in this module is a decision that is cheap to change today and expensive after the load — wrong types or embedding cannot be fixed by re-running the pipeline without re-deciding them first.
+:::
+
 ---
 
 ## Four rules for the target model
@@ -46,6 +50,10 @@ The legacy data shows all of it: floats with noise (`306.76000000000005`), strin
 Integer minor units (`int64`) are also a valid design. PremiumPay uses Decimal128 because SGD and IDR have different scales (2 and 0 digits) and reports read the amounts directly.
 :::
 
+:::notes
+Consequence: `Math.floor(153.38 * 100)` losing a cent is not a style issue — multiplied by thousands of payments it becomes a ledger that does not balance, and the control totals in Lab 3 are the check that fails. The legacy dataset contains every representation (float noise, CSV strings, v1 minor units) precisely so the room sees a codec turn all three into ONE exact type. A double here means finance reconciliation drifts after cutover — the class of bug that surfaces weeks later and destroys trust in the migration.
+:::
+
 ---
 
 ## Dates: one type, whatever the source said
@@ -56,6 +64,10 @@ Integer minor units (`int64`) are also a valid design. PremiumPay uses Decimal12
 - `effectiveDate: "05/01/2026"` is **5 January**, not 1 May (dd/MM/yyyy)
 - `paidToDate: 1772582400000` is epoch milliseconds
 - Date-only fields become BSON Date at 00:00 UTC; timestamps keep their time
+
+:::notes
+Consequence: date parsing is where migrations silently corrupt BUSINESS MEANING — a dd/MM date read as MM/dd shifts every policy's effective date by up to 12 days on ambiguous days and fails on unambiguous ones. Business impact: grace periods end on the wrong day, policies lapse or reinstate wrongly, refund coverage windows are wrong. The tolerant reader exists so apps and transformer share ONE interpretation — never let two codebases parse dates differently.
+:::
 
 ---
 
@@ -89,12 +101,20 @@ Discuss the alternative: one database with `market` in every document and in eve
 ```code file=node-ts/src/services/payments.ts from="policy.recentPayments =" lines=1 title="The bounded subset, kept by the service"
 ```
 
+:::notes
+Consequences of getting embedding wrong, both directions: embed something unbounded (all invoices on the policy) and you re-write a growing document on every payment — document size, write cost and lock contention all climb, ending at the 16 MB limit; reference everything and the policy page pays for five queries forever. The rule "embed bounded, reference growing" is how you avoid both. The `$slice` in the adapter is the guardrail: the bounded set CANNOT grow even if a future developer tries.
+:::
+
 ---
 
 ## Same request, documents side by side
 
 :::live tour steps=settle auto=settle compact
 The tour shows the payment (with embedded allocations) and the policy (with `recentPayments`) on both databases after a settlement.
+:::
+
+:::notes
+Consequence to point at: the SAME API call produced BOTH documents — the application never wrote MongoDB's shape by hand; it is derived by the codec from the domain entity. That is what makes the bulk migration safe: the transformer produces exactly what the migrated app writes, because they share one code path.
 :::
 
 ---
@@ -109,6 +129,10 @@ Every mutable document carries:
 
 Append-only documents (ledger, outbox) and TTL documents have no `version`: they are never updated.
 
+:::notes
+Consequences: (1) without `version`, two workers reading the same policy apply both updates and one payment silently vanishes — the exact lost-update bug CAS prevents for free on Couchbase; the field is not bureaucracy, it is the concurrency contract. (2) `schemaVersion` is what makes THIS migration undo-able and the NEXT reshaping incremental: every document knows which shape it has, so a future transform can run document by document instead of a second big-bang migration. (3) `legacyKey` is the audit trail while both systems run — without it, tracing a discrepancy back to Couchbase is manual work per document.
+:::
+
 ---
 
 ## Schema validation where the money is
@@ -119,6 +143,10 @@ Append-only documents (ledger, outbox) and TTL documents have no `version`: they
 - Validators on `payments`, `invoices` and `ledger_entries`: `validationLevel: strict`, `validationAction: error`
 - A failed write returns error **121** (`Document failed validation`)
 - The migration checks every document against the same validator **before** writing it, so a bad document becomes a readable `migration_rejects` entry instead of a failed batch
+
+:::notes
+Consequences: with `validationAction: error` and `strict`, the database becomes the last line of defence — the "N/A" amount the legacy app wrote for years now FAILS at write time instead of poisoning reports. The migration reuses the SAME validator as a pre-check, so rejects land in `migration_rejects` with the raw document and a reason — the data owner decides, not the migration engineer. Without this, a validator failure mid-bulk-load either aborts the load or silently drops documents; both are worse than a readable reject list.
+:::
 
 ---
 

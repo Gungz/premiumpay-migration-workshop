@@ -14,6 +14,10 @@ summary: Cluster, bucket, scope, collection, key, CAS, expiry and services, mapp
 
 Cluster, bucket, scope, collection, key, CAS, expiry and services: what each becomes on MongoDB Atlas, and where the mapping is not one to one.
 
+:::notes
+Set the expectation for the module: most concepts map, three do not (Analytics, XDCR, Mobile — Module 5). The consequence for the customer: the mapping is 80% mechanical, 20% design decisions — and the 20% is where migration projects fail.
+:::
+
 ---
 
 ## Topology and services
@@ -30,6 +34,18 @@ Cluster, bucket, scope, collection, key, CAS, expiry and services: what each bec
 
 :::notes
 Key message: on Atlas you do not place services on nodes. The trade-off: no independent scaling of "index nodes", but no eventually consistent indexes either.
+:::
+
+---
+
+## The target architecture on Atlas
+
+:::image architecture-target title="The target architecture on Atlas"
+Same API, same services behind the repository seam; the ledger moves inside the transaction, the CRM becomes at-least-once via the outbox, and server-side machinery becomes application code plus Atlas services.
+:::
+
+:::notes
+The "after" picture — the second of the three (today was the welcome slide; the path between them is Module 5's pipeline). Same API, same services, new repositories — the app-side differences are the ported UDFs and the codec. Consequences to point at: the ledger moves INSIDE the transaction (the Eventing window closes); the CRM call becomes an at-least-once outbox delivery — the receiver must dedupe on the Idempotency-Key; server-side machinery (GSI/UDFs/FTS) is replaced by application code plus Atlas services (mongot, Triggers, TTL monitor). The missing bottom arrow is deliberate: no XDCR — DR becomes a multi-region decision (gap register, Module 5).
 :::
 
 ---
@@ -60,6 +76,8 @@ Key message: on Atlas you do not place services on nodes. The trade-off: no inde
 
 :::notes
 Every document also carries `market`, so a single-database design (and zone sharding later) stays possible. We discuss the trade-off in Module 2.
+
+Why data exists in BOTH `_default._default` and the market collections: the app predates collections (pre-7.0 it wrote everything flat, typed by key prefix + `type` field); the archived era was never moved. The generator simulates it: policies older than `archiveAfterDays` are "archived" into `_default._default` (their invoices too), plus the binary receipts and one ops junk doc. So the SAME entity type lives in two keyspaces and the migration routes on keyspace AND `type`. Line for the room: "the bucket is a crime scene — three app generations left their data in place; the inventory is how you discover it, and the reason every lab starts with assess, not code."
 :::
 
 ---
@@ -75,6 +93,18 @@ A Couchbase key is metadata next to the JSON value. Applications encode the type
 - References lose the prefix too: `customerId: "cust::SG-000981"` → `"SG-000981"`
 - Every migrated document keeps `legacyKey` for traceability while both systems run
 
+:::notes
+Core idea: in Couchbase the key is a routing ADDRESS outside the JSON (CAS and expiry live in the same metadata envelope); in MongoDB identity moves INSIDE the document as `_id`. That shift touches every lookup, reference and join.
+
+The ten prefixes are a de-facto type discriminator — the same fact as the `type` field, which is why `_default._default` can be split (previous slide). Ask: "what breaks if we keep the prefix in `_id`?" (every lookup concatenates, every foreign key carries it).
+
+Safety nets to call out: every migrated document is stamped `legacyKey` (validate fails the "target shape" check without it), and the transformer REJECTS rather than guesses — a key that does not match the entity prefix (`KEY_PATTERN`) or disagrees with the id in the body (`ID_MISMATCH`) goes to `migration_rejects` with the raw document. Lab 1's "1 document with no application type" is this rule in action.
+
+Keys are case-sensitive and prefixes exact: a wrong prefix is a silent routing error in Couchbase, and only the migration — which reads key and body together — can catch it.
+
+Bridge: "next slide writes the same API call to both databases — watch what happens to the key and the references."
+:::
+
 ---
 
 ## Same data, two shapes
@@ -85,6 +115,10 @@ The tour shows the Couchbase and MongoDB documents that the same API call wrote.
 
 :::notes
 Ask the room: "which of these fields will break a naive migration?" Answers: `annualPremium` (string), `effectiveDate` (dd/MM/yyyy), `paidToDate` (epoch millis once paid), `cust::` reference, `outstanding` as a float.
+
+Optional live demo on the real clusters (both must be up): run the same API twice on different ports, one terminal per profile —
+`load_env capella; cd node-ts; PORT=8081 npm run start:couchbase` and `load_env atlas; cd node-ts; PORT=8080 npm run start:mongodb`.
+Then `curl -s localhost:8081/health` (`backend=couchbase`, `settlementMode=post-commit`) versus `:8080/health` (`backend=mongodb`, `in-transaction`): any endpoint answers identically on both. The API URL is always local — the backend is chosen by the profile, not the URL.
 :::
 
 ---
@@ -101,6 +135,12 @@ Every Couchbase mutation returns a new **CAS**, and any write can require the CA
 :::
 
 Lab 4 runs both side by side, together with `getAndLock` and its lease-based replacement.
+
+:::notes
+Say it out loud — this slide is easy to misread: CAS is NOT version history. It is a single opaque token on the CURRENT revision, changed by every mutation, used as a compare-and-swap guard: "replace only if the CAS is still the one I read". Only the latest value exists — no chain, no snapshots, nothing to read back. Think etag / change counter, not versioning. It exists so a writer can detect "someone modified this between my read and my write" and retry, instead of silently losing an update.
+
+MongoDB twin (our adapter): no implicit token — one explicit integer `version` field in the filter does the same job (`replaceOne({ _id, version }, …)`; `matchedCount: 0` → stale → `ConcurrencyError`), claims additionally carry a lease (`_rev: { v, lease }`) instead of `getAndLock`. Neither platform keeps document history — the difference is only who maintains the token: the database (Couchbase, automatic) or the application schema (MongoDB, one field). Lab 4 shows both failing the same way: "stale CAS is a ConcurrencyError" and "stale version is a ConcurrencyError".
+:::
 
 ---
 
@@ -124,6 +164,10 @@ Lab 4 runs both side by side, together with `getAndLock` and its lease-based rep
 ```code file=atlas-assets/indexes/indexes.json from='"idempotency_keys"'  lines=6 title="TTL indexes replace the collection maxTTL"
 ```
 
+:::notes
+Consequences, in order of danger: (1) expiry is INVISIBLE to cbexport and to any JSON dump — a naive export loses every TTL document silently; that is why the migration reads META().expiration and materialises expiresAt. (2) Couchbase hides expired documents IMMEDIATELY; MongoDB's TTL monitor deletes about once a minute — a read that must never see expired data has to filter on expiresAt (the adapter does; idempotency would break otherwise). (3) A fixed `expireAfterSeconds` from createdAt only models a collection maxTTL — per-document expiry needs the per-document date. Getting this wrong means either double-charging (idempotency window too long) or rejecting live payments (too short).
+:::
+
 ---
 
 ## Durability, consistency, transactions
@@ -137,6 +181,10 @@ Lab 4 runs both side by side, together with `getAndLock` and its lease-based rep
 
 :::warn
 Transactions behave differently: retry semantics, error labels (`TransientTransactionError`) and isolation level. Teach this as a behaviour change, not a syntax change (Module 3).
+:::
+
+:::notes
+The consequences customers actually hit: (1) Couchbase GSI is eventually consistent — legacy code that reads right after a write needs `scan_consistency=request_plus` or polling; on MongoDB, primary reads see their own writes, so that workaround code can be DELETED — but it also means tests that passed via polling can hide read-your-own-write bugs. (2) Retry logic must change: Couchbase retries the lambda on CAS conflict; MongoDB surfaces `TransientTransactionError` and `withTransaction` retries — error handling keyed on Couchbase error codes silently stops firing. (3) Snapshot isolation vs read committed: a re-read inside the transaction sees the transaction's own writes on both, but concurrent commits are invisible differently — expect to re-verify any business rule that depends on it.
 :::
 
 ---

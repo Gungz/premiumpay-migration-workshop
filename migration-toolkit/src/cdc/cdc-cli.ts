@@ -73,6 +73,10 @@ switch (cmd) {
     for (const [name, { status }] of Object.entries(all)) {
       console.log(`${name}: ${status.connector.state}, tasks ${status.tasks.map((t) => `${t.id}:${t.state}`).join(' ') || '-'}`);
       for (const t of status.tasks) if (t.trace) console.log(`  task ${t.id}: ${t.trace.split('\n')[0]}`);
+      if (status.connector.state === 'UNASSIGNED' || status.tasks.some((t) => t.state === 'UNASSIGNED')) {
+        const kind = name === CONNECTORS.source.name ? 'source' : 'sink';
+        console.log(`  UNASSIGNED: no worker holds it — wait out the rebalance (~30 s), check docker compose ps, or re-apply: npm run cdc -- ${kind}`);
+      }
     }
     break;
   }

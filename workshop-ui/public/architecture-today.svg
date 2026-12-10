@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 560" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3d4f58"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b4451f"/>
+    </marker>
+  </defs>
+
+  <!-- external actors -->
+  <rect x="20" y="60" width="120" height="44" rx="8" fill="#fff" stroke="#5c6c75" stroke-width="1.5"/>
+  <text x="80" y="87" text-anchor="middle" font-size="15" fill="#001e2b">gateway</text>
+
+  <rect x="20" y="150" width="120" height="44" rx="8" fill="#fff" stroke="#5c6c75" stroke-width="1.5"/>
+  <text x="80" y="177" text-anchor="middle" font-size="15" fill="#001e2b">CRM</text>
+
+  <rect x="20" y="330" width="120" height="44" rx="8" fill="#fff" stroke="#5c6c75" stroke-width="1.5"/>
+  <text x="80" y="357" text-anchor="middle" font-size="15" fill="#001e2b">bank / statements</text>
+
+  <!-- API box -->
+  <rect x="220" y="30" width="560" height="200" rx="10" fill="#f9fbfa" stroke="#00684a" stroke-width="2"/>
+  <text x="500" y="58" text-anchor="middle" font-size="17" font-weight="600" fill="#00684a">PremiumPay API (Node)</text>
+  <rect x="245" y="80" width="510" height="58" rx="6" fill="#fff" stroke="#e1e7ea"/>
+  <text x="500" y="105" text-anchor="middle" font-size="14" fill="#001e2b">services: billing · payments · policies · claims · recon</text>
+  <text x="500" y="126" text-anchor="middle" font-size="13" fill="#5c6c75">the business logic — this layer never changes in the migration</text>
+  <rect x="245" y="150" width="510" height="58" rx="6" fill="#fdf1ec" stroke="#b4451f" stroke-width="1.5"/>
+  <text x="500" y="174" text-anchor="middle" font-size="14" fill="#b4451f">Eventing handlers: OnUpdate (ledger + CRM) · grace timers · OnDeploy (recon)</text>
+  <text x="500" y="195" text-anchor="middle" font-size="13" fill="#b4451f">run server-side in the Eventing service — asynchronous: the ledger window lives here</text>
+
+  <!-- arrows: gateway webhook; the Eventing handler CALLS the CRM (arrow points at the CRM) -->
+  <line x1="140" y1="82" x2="220" y2="82" stroke="#3d4f58" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="180" y="72" text-anchor="middle" font-size="12" fill="#5c6c75">webhook</text>
+  <line x1="245" y1="172" x2="140" y2="172" stroke="#b4451f" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrR)"/>
+  <text x="186" y="162" text-anchor="middle" font-size="12" fill="#b4451f">cURL, best effort</text>
+
+  <!-- Couchbase cluster -->
+  <rect x="150" y="300" width="760" height="180" rx="10" fill="#fff" stroke="#00684a" stroke-width="2"/>
+  <text x="530" y="328" text-anchor="middle" font-size="17" font-weight="600" fill="#00684a">Couchbase Server 8.0 cluster</text>
+  <rect x="175" y="348" width="172" height="66" rx="6" fill="#f9fbfa" stroke="#e1e7ea"/>
+  <text x="261" y="374" text-anchor="middle" font-size="13.5" fill="#001e2b">Data (KV)</text>
+  <text x="261" y="394" text-anchor="middle" font-size="12" fill="#5c6c75">CAS · expiry metadata</text>
+  <rect x="359" y="348" width="172" height="66" rx="6" fill="#f9fbfa" stroke="#e1e7ea"/>
+  <text x="445" y="374" text-anchor="middle" font-size="13.5" fill="#001e2b">Query + Index</text>
+  <text x="445" y="394" text-anchor="middle" font-size="12" fill="#5c6c75">SQL++ · GSI</text>
+  <rect x="543" y="348" width="112" height="66" rx="6" fill="#f9fbfa" stroke="#e1e7ea"/>
+  <text x="599" y="374" text-anchor="middle" font-size="13.5" fill="#001e2b">Search</text>
+  <text x="599" y="394" text-anchor="middle" font-size="12" fill="#5c6c75">FTS</text>
+  <rect x="667" y="348" width="112" height="66" rx="6" fill="#f9fbfa" stroke="#e1e7ea"/>
+  <text x="723" y="374" text-anchor="middle" font-size="13.5" fill="#001e2b">Eventing</text>
+  <text x="723" y="394" text-anchor="middle" font-size="12" fill="#5c6c75">functions · timers</text>
+  <rect x="791" y="348" width="100" height="66" rx="6" fill="#f9fbfa" stroke="#e1e7ea"/>
+  <text x="841" y="374" text-anchor="middle" font-size="13.5" fill="#001e2b">Analytics</text>
+  <text x="841" y="394" text-anchor="middle" font-size="12" fill="#5c6c75">columnar MPP</text>
+  <rect x="175" y="426" width="716" height="38" rx="6" fill="#f9fbfa" stroke="#e1e7ea"/>
+  <text x="533" y="450" text-anchor="middle" font-size="13" fill="#001e2b">bucket «premiumpay»: sg / id (10 collections each) · _default._default (archived, receipts) · _default.control (counters)</text>
+
+  <!-- arrows API <-> cluster -->
+  <line x1="430" y1="230" x2="430" y2="300" stroke="#3d4f58" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="470" y1="230" x2="470" y2="300" stroke="#3d4f58" stroke-width="2" marker-end="url(#arr)" transform="rotate(180 470 265)"/>
+  <text x="392" y="268" text-anchor="middle" font-size="12" fill="#5c6c75">KV · SQL++</text>
+  <text x="512" y="268" text-anchor="middle" font-size="12" fill="#5c6c75">transactions</text>
+
+  <!-- bank statements arrow -->
+  <line x1="140" y1="352" x2="150" y2="352" stroke="#3d4f58" stroke-width="2"/>
+
+  <!-- XDCR -->
+  <line x1="530" y1="480" x2="530" y2="524" stroke="#3d4f58" stroke-width="2" marker-end="url(#arr)" stroke-dasharray="2 0"/>
+  <text x="622" y="507" text-anchor="middle" font-size="13" fill="#001e2b">XDCR (active-active, conflict resolution)</text>
+  <rect x="400" y="524" width="150" height="30" rx="8" fill="#fff" stroke="#5c6c75" stroke-width="1.5"/>
+  <text x="475" y="544" text-anchor="middle" font-size="13" fill="#001e2b">DR cluster</text>
+  <rect x="648" y="510" width="262" height="40" rx="8" fill="#fdf1ec" stroke="#b4451f" stroke-width="1.5"/>
+  <text x="779" y="535" text-anchor="middle" font-size="13" fill="#b4451f">gap register: no direct Atlas equivalent</text>
+</svg>

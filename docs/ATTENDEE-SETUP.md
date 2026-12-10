@@ -16,7 +16,7 @@ You work hands-on on your own laptop against your own free-tier clusters. Everyt
 ## 2. Get the code
 
 ```bash
-git clone <url from the instructor>
+git clone https://github.com/Gungz/premiumpay-migration-workshop
 cd premiumpay-migration-workshop
 (cd data-generator && npm install)      # couchbase SDK
 (cd node-ts && npm install)             # couchbase SDK + mongodb driver
@@ -36,6 +36,8 @@ Offline baseline — all 132 tests must pass:
 ```
 
 ## 3. Cluster accounts (one set per attendee — labs drop and rewrite data, so clusters are never shared)
+
+**MongoDB Atlas:** the instructor may have pre-created your cluster — if you received an `atlas-seat-<n>.env` file, drop it into `infra/env/`, skip the creation below, and only add your IP to the access list (`atlas accessLists create --currentIp`). Otherwise create it yourself:
 
 **Couchbase Capella (free tier, Server 8.0):**
 

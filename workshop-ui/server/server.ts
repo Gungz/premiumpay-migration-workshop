@@ -2,8 +2,22 @@ import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadAgenda, loadSession, UI_ROOT } from './content.ts';
+import { loadAgenda, loadSession, loadAll, UI_ROOT, type Session } from './content.ts';
 import { LIVE } from './live/index.ts';
+
+/** Print view: every slide stacked in order — open in any browser and print to PDF (Cmd+P). */
+function printHtml(sessions: Session[]): string {
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const slides = sessions
+    .map((s) =>
+      `<h1 class="print-session">${esc(s.title)} <span class="print-time">${esc(s.start)}–${esc(s.end)}</span></h1>` +
+      s.slides.map((sl, i) => `<section class="print-slide"><div class="print-label">${esc(s.id)} · slide ${i + 1}</div>${sl.html}</section>`).join(''),
+    )
+    .join('');
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PremiumPay workshop — slides</title>` +
+    `<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/print.css"></head>` +
+    `<body class="print-view">${slides}</body></html>`;
+}
 
 /*
  * npm start  ->  http://localhost:4173
@@ -60,6 +74,20 @@ export function createUiServer(log: (s: string) => void = () => undefined): Serv
     const t0 = Date.now();
     try {
       if (req.method === 'GET' && p === '/api/agenda') return send(res, 200, { agenda: loadAgenda() });
+      const pr = /^\/print\/([\w-]+)$/.exec(p);
+      if (req.method === 'GET' && pr) {
+        const session = loadSession(pr[1]);
+        if (!session) {
+          res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+          return res.end(`no session ${pr[1]}`);
+        }
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+        return res.end(printHtml([session]));
+      }
+      if (req.method === 'GET' && p === '/print') {
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+        return res.end(printHtml(loadAll()));
+      }
       const s = /^\/api\/session\/([\w-]+)$/.exec(p);
       if (req.method === 'GET' && s) {
         const session = loadSession(s[1]);

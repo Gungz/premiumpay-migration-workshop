@@ -7,6 +7,7 @@ cd workshop-ui
 npm start                   # http://localhost:4173
 HOST=0.0.0.0 npm start      # serve attendees on the venue network
 npm test                    # renderer, content, live panels, HTTP server
+npm run pdf                 # the whole day as ONE pdf: ../out/pdf/premiumpay-workshop.pdf (pdfkit, no browser needed)
 ```
 
 The live demos run offline. To check the labs against real Capella and Atlas clusters, follow [docs/TESTING.md](../docs/TESTING.md).
@@ -17,6 +18,7 @@ The live demos run offline. To check the labs against real Capella and Atlas clu
 | Guide | `/#/guide/<session>` | Attendees: the whole session as one page, Option A/B filter, checkboxes (saved in the browser), copy buttons, live demos |
 | Present | `/#/present/<session>/<slide>` | Instructor: one slide per screen. The footer compares the time with the agenda (minutes left or over) |
 | Speaker console | `/#/speaker` | Second screen: current and next slide, notes, slide timer. Synced with Present, either can drive |
+| Print | `/print` or `/print/<session>` | All slides stacked for printing — open in any browser and Cmd+P to PDF (one 16:9 page per slide) |
 
 Presenter keys:
 
